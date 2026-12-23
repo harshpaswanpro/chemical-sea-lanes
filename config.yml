@@ -1,0 +1,18 @@
+# Every number here that is not a distance is my assumption. Change it and run again.
+india: {Mundra: [69.70, 22.74], Hazira: [72.62, 21.10], Nhava Sheva: [72.95, 18.95], Chennai: [80.30, 13.10], Visakhapatnam: [83.29, 17.69]}
+usa: {Houston: [-94.98, 29.60], Savannah: [-81.09, 32.08], New York: [-74.05, 40.67], Los Angeles: [-118.26, 33.74]}
+ship_knots: 14          # average speed
+before_sailing_days: 7  # factory to ship
+after_arrival_days: 6   # unloading and customs
+delay_sd_days: 4        # spread of the whole trip
+truck_days: 3           # US warehouse to customer
+container_t: 20
+truck_lot_t: 4
+z: 1.65                 # aims for no shortage in 95% of order cycles
+price: 2500             # dollars per tonne
+hold: 0.15              # yearly cost of money tied up in stock
+store: 25               # warehouse rent, dollars per tonne per month
+deliver: 70             # extra handling and small-lot delivery, dollars per tonne
+use_t: 2                # tonnes a customer uses each month
+swing: 0.3              # month-to-month spread of that use
+customers: 10

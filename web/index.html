@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chemical sea lanes</title>
+<meta name="description" content="A 3D globe for one sourcing decision: ship each chemical order from India, or keep stock in the United States?">
+<style>
+:root{--ink:#10292c;--soft:#48666a;--red:#c22f23;--sea:#0b6b70;--pale:#e3f1ef}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#bfe0dc;color:var(--ink);font:16px/1.45 Candara,Optima,"Segoe UI",sans-serif;font-variant-numeric:lining-nums}
+#stage{position:fixed;inset:0 0 0 400px}#gl{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#panel{position:fixed;inset:0 auto 0 0;width:400px;overflow:auto;background:#fff;padding:24px 26px 30px}
+h1{font-size:32px;line-height:1.08;margin:0 0 10px;text-wrap:balance}h2{font-size:25px;line-height:1.12;margin:0 0 6px;color:var(--red)}p{margin:0 0 12px}.soft{color:var(--soft);font-size:15px}
+button,select{font:inherit;min-height:44px;border-radius:6px;border:0}button{background:var(--pale);color:var(--ink);font-weight:700;padding:8px 14px;cursor:pointer}button:hover{background:#cfe5e2}button.go{background:var(--red);color:#fff}button.go:hover{background:#a5261c}button[aria-pressed=true]{background:var(--ink);color:#fff}
+select{width:100%;border:1.5px solid #8fb0af;background:#fff;color:var(--ink);padding:0 8px}:focus-visible{outline:3px solid #1f5fbf;outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.two label{font-size:15px}
+.cmp{margin:14px 0 4px}.cmp div{margin:0 0 10px}.cmp span{display:flex;justify-content:space-between}.cmp i{display:block;height:16px;background:#9db9b8;border-radius:3px;margin-top:3px;transition:width .3s}.cmp .win i{background:var(--red)}.cmp .win span{font-weight:700}
+label.s{display:grid;grid-template-columns:1fr auto;margin:10px 0}label.s input{grid-column:1/-1;width:100%;height:28px;margin:0;accent-color:var(--red)}
+#over{position:fixed;left:424px;right:24px;bottom:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}#live{background:#fff;padding:12px 16px;border-radius:8px;display:grid;grid-template-columns:repeat(3,auto);gap:2px 20px;font-weight:700}#live div{grid-column:1/-1;height:6px;background:var(--pale)}#bar{display:block;height:100%;width:0;background:var(--red)}#result{grid-column:1/-1;font-weight:400;max-width:44ch}#result:empty{display:none}
+details{margin-top:16px}summary{font-weight:700;cursor:pointer;min-height:32px}a{color:#1f5fbf}
+@media(max-width:760px){#stage{position:relative;inset:auto;height:56vh}#panel{position:static;width:auto}#over{position:absolute;left:12px;right:12px;bottom:auto;top:calc(56vh - 56px);gap:6px;flex-wrap:nowrap}#over button{padding:8px 10px;font-size:15px}#live{position:fixed;left:12px;right:12px;top:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="stage"><canvas id="gl" tabindex="0" aria-label="A globe with sea routes from Indian ports to US ports. Drums at the US port show the stock. The same choices are in the panel."></canvas></div>
+<main id="panel">
+<h1>Ship each order from India, or keep drums in America?</h1>
+<p class="soft">A US factory buys a chemical made in India. Turn the globe, pick two ports and find out which plan costs less.</p>
+<div class="two"><label>From<select id="from"></select></label><label>To<select id="to"></select></label></div>
+<h2 id="verdict" aria-live="polite"></h2><p id="why"></p>
+<div class="cmp"><div><span>Ship each order <b id="cd"></b></span><i id="bd"></i></div><div><span>Stock in the US <b id="ch"></b></span><i id="bh"></i></div></div>
+<p class="soft">A year of stock, storage and delivery costs. The customer waits <b id="wd"></b> for a direct order, or <b id="wh"></b> from the warehouse. The sea route is <b id="mi"></b> nautical miles.</p>
+<button id="suez" aria-pressed="false">Close the Suez Canal</button><p class="soft" id="suezNote" style="margin-top:8px"></p>
+<label class="s">Customers <b id="customers_v"></b><input id="customers" type="range" min="1" max="40"></label>
+<label class="s">Each one uses, a month <b id="use_t_v"></b><input id="use_t" type="range" min="0.5" max="10" step="0.5"></label>
+<label class="s">How late or early ships can be <b id="delay_sd_days_v"></b><input id="delay_sd_days" type="range" min="0" max="15"></label>
+<label class="s">Small-lot delivery, a tonne <b id="deliver_v"></b><input id="deliver" type="range" min="20" max="150" step="5"></label>
+<label class="s">Price of the chemical, a tonne <b id="price_v"></b><input id="price" type="range" min="500" max="10000" step="100"></label>
+<details><summary>What is real and what is a guess</summary><p class="soft">Sea distances are measured on an open shipping network. Prices, use, delays, ship speed and port days are my guesses, so move the sliders to your own numbers. Ocean freight, duty and the money tied up at sea are left out because both plans pay them. Dangerous goods rules are not covered. <a href="https://github.com/harshpaswanpro/chemical-sea-lanes">See the method and code</a>.</p><p class="soft">A practice project by Harsh Paswan, not connected to any chemical company.</p></details>
+</main>
+<div id="over"><button class="go" id="go">Run one year</button><button id="view">See the drums</button><button id="whole">See the route</button><div id="live" hidden role="status"><span id="day"></span><span id="stock"></span><span id="sea"></span><div><i id="bar"></i></div><p id="result" style="margin:0"></p></div></div>
+<!--APP--></body></html>

@@ -1,0 +1,51 @@
+{
+ "base": {
+  "lead_days": 42.01,
+  "direct_stock": 112.51,
+  "hub_stock": 15.75,
+  "hub_safety": 5.75,
+  "shelf_stock": 23.13,
+  "direct_cost": 42192.94,
+  "hub_cost": 36106.58
+ },
+ "suez_closed": {
+  "lead_days": 49.08,
+  "direct_stock": 113.41,
+  "hub_stock": 15.95,
+  "hub_safety": 5.95,
+  "shelf_stock": 23.13,
+  "direct_cost": 42527.17,
+  "hub_cost": 36239.85
+ },
+ "delay_doubled_hub_safety": 9.55,
+ "extra_days_east_and_gulf": [
+  4.8,
+  10.4
+ ],
+ "extra_goods_at_sea_t": 4.6,
+ "break_even_use_by_customers": {
+  "3": 0.8,
+  "5": 1.8,
+  "10": 2.7,
+  "20": 3.15,
+  "40": 3.4
+ },
+ "break_even_by_delivery_cost": {
+  "40": 4.65,
+  "55": 3.4,
+  "70": 2.7,
+  "85": 2.2,
+  "100": 1.9
+ },
+ "simulated": {
+  "years": 500,
+  "demand_served_on_time": 0.9967,
+  "days_short_a_year": 1.45
+ },
+ "best_lane_to": {
+  "Houston": "Mundra",
+  "Savannah": "Mundra",
+  "New York": "Mundra",
+  "Los Angeles": "Visakhapatnam"
+ }
+}
