@@ -12,7 +12,9 @@ const lane = () => data.lanes.find(l => l.from === from && l.to === to), miles =
 const at = (lon, lat, r = R) => { const a = lon * Math.PI / 180, b = lat * Math.PI / 180; return new T.Vector3(r * Math.cos(b) * Math.sin(a), r * Math.sin(b), r * Math.cos(b) * Math.cos(a)) }
 
 // scene
-const gl = new T.WebGLRenderer({ canvas: $('gl'), antialias: true }); gl.setPixelRatio(Math.min(devicePixelRatio, 2))
+// Without 3D graphics, show a picture and keep the panel working.
+const flat = () => { const d = document.createElement('div'); d.style.padding = '24px'; d.innerHTML = '<p>This browser cannot show the 3D view, so here is a picture. The panel still works.</p><img src="scene.jpg" alt="A picture of the 3D view" style="width:100%;border-radius:6px">'; for (const c of $('stage').children) c.style.display = 'none'; $('stage').append(d); $('stage').style.overflow = 'auto'; return { domElement: $('gl'), shadowMap: {}, setPixelRatio() { }, setSize() { }, setAnimationLoop() { }, render() { }, capabilities: { getMaxAnisotropy: () => 1 } } }
+const gl = (() => { try { return new T.WebGLRenderer({ canvas: $('gl'), antialias: true }) } catch { return flat() } })(); gl.setPixelRatio(Math.min(devicePixelRatio, 2))
 gl.shadowMap.enabled = true
 const scene = new T.Scene(); scene.background = new T.Color('#bfe0dc')
 const cam = new T.PerspectiveCamera(38, 1, 1, 2000), orb = new OrbitControls(cam, gl.domElement)
