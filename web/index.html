@@ -1,38 +1,31 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chemical sea lanes</title>
-<meta name="description" content="A 3D globe for one sourcing decision: ship each chemical order from India, or keep stock in the United States?">
-<style>
-:root{--ink:#10292c;--soft:#48666a;--red:#c22f23;--sea:#0b6b70;--pale:#e3f1ef}
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#bfe0dc;color:var(--ink);font:16px/1.45 Candara,Optima,"Segoe UI",sans-serif;font-variant-numeric:lining-nums}
-#stage{position:fixed;inset:0 0 0 400px}#gl{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-#panel{position:fixed;inset:0 auto 0 0;width:400px;overflow:auto;background:#fff;padding:24px 26px 30px}
-h1{font-size:32px;line-height:1.08;margin:0 0 10px;text-wrap:balance}h2{font-size:25px;line-height:1.12;margin:0 0 6px;color:var(--red)}p{margin:0 0 12px}.soft{color:var(--soft);font-size:15px}
-button,select{font:inherit;min-height:44px;border-radius:6px;border:0}button{background:var(--pale);color:var(--ink);font-weight:700;padding:8px 14px;cursor:pointer}button:hover{background:#cfe5e2}button.go{background:var(--red);color:#fff}button.go:hover{background:#a5261c}button[aria-pressed=true]{background:var(--ink);color:#fff}
-select{width:100%;border:1.5px solid #8fb0af;background:#fff;color:var(--ink);padding:0 8px}:focus-visible{outline:3px solid #1f5fbf;outline-offset:2px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.two label{font-size:15px}
-.cmp{margin:14px 0 4px}.cmp div{margin:0 0 10px}.cmp span{display:flex;justify-content:space-between}.cmp i{display:block;height:16px;background:#9db9b8;border-radius:3px;margin-top:3px;transition:width .3s}.cmp .win i{background:var(--red)}.cmp .win span{font-weight:700}
-label.s{display:grid;grid-template-columns:1fr auto;margin:10px 0}label.s input{grid-column:1/-1;width:100%;height:28px;margin:0;accent-color:var(--red)}
-#over{position:fixed;left:424px;right:24px;bottom:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}#live{background:#fff;padding:12px 16px;border-radius:8px;display:grid;grid-template-columns:repeat(3,auto);gap:2px 20px;font-weight:700}#live div{grid-column:1/-1;height:6px;background:var(--pale)}#bar{display:block;height:100%;width:0;background:var(--red)}#result{grid-column:1/-1;font-weight:400;max-width:44ch}#result:empty{display:none}
-details{margin-top:16px}summary{font-weight:700;cursor:pointer;min-height:32px}a{color:#1f5fbf}
-@media(max-width:760px){#stage{position:relative;inset:auto;height:56vh}#panel{position:static;width:auto}#over{position:absolute;left:12px;right:12px;bottom:auto;top:calc(56vh - 56px);gap:6px;flex-wrap:nowrap}#over button{padding:8px 10px;font-size:15px}#live{position:fixed;left:12px;right:12px;top:10px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+<meta name="description" content="Drums come from India by sea and take about 42 days. Run a quay in Houston for 32 weeks, then compare 20 real sea routes on a 3D globe.">
+<style>/*BASE*/
+:root{--back:#c98a66;--text:#fff3e4;--veil:#0a0d16;--ink:#231a24;--sand:#fff1df;--sun:#ffb45e;--teal:#0f5f70}h1,h2{font-weight:400;line-height:1.02;letter-spacing:-.01em}
+button{border:0;border-radius:4px;background:rgba(35,26,36,.82);color:var(--text);padding:12px 20px}button:hover{background:#4b3a4c}button.go{background:var(--sun);color:var(--ink)}button.go:hover{background:#ffcb8b}button:disabled{opacity:.4}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#top{position:fixed;top:16px;left:clamp(12px,3vw,40px);display:flex;gap:6px;z-index:3}#top button{min-height:42px;padding:8px 15px;font-size:15px}#top [aria-pressed=true]{background:var(--sun);color:var(--ink)}
+#fade{position:fixed;inset:auto 0 0;height:44vh;background:linear-gradient(transparent,rgba(30,18,26,.84));pointer-events:none}
+#intro{position:fixed;left:clamp(16px,4vw,64px);right:clamp(16px,4vw,64px);bottom:clamp(20px,5vh,50px);display:grid;grid-template-columns:auto minmax(280px,500px);gap:16px 60px;align-items:end;justify-content:space-between}#intro h1{font-size:clamp(52px,7.6vw,118px)}#intro p{font-size:18.5px;margin-bottom:16px}
+#book{position:fixed;right:clamp(12px,3vw,40px);top:16px;bottom:16px;width:min(360px,40vw);background:var(--sand);color:var(--ink);border-radius:6px;padding:24px 26px;display:grid;grid-template-rows:auto auto 1fr auto;gap:14px;overflow:auto;align-content:start}#book h2{font-size:33px}#book dl{display:grid;grid-template-columns:1fr auto;gap:0;margin:0;align-content:start}#book dd{white-space:nowrap}#book dt,#book dd{margin:0;padding:9px 0;border-top:1px solid #dcc7ad}#book dd{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}#book .low dd,#book dd.low{color:#b3260d}#globe .row{gap:8px}#globe .row button{padding:11px 15px;background:#33405c}#globe .row button:hover{background:#4a5a7c}#acts{display:grid;gap:8px;align-self:end}#acts button{background:#ead7bd;color:var(--ink);text-align:left;padding:14px 18px}#acts button:hover{background:#dcc3a1}#acts button.go{background:var(--teal);color:#fff}#acts button.go:hover{background:#157f95}
+#globe{position:fixed;right:clamp(12px,3vw,40px);top:16px;bottom:16px;width:min(400px,42vw);background:rgba(14,19,32,.93);border-radius:6px;padding:22px 26px;display:grid;gap:13px;align-content:start;overflow:auto}#globe h2{font-size:33px}#globe label{display:grid;gap:4px;font-size:15px}#globe select{font:inherit;font-size:16px;color:var(--text);background:#263149;border:1px solid #60708f;border-radius:4px;padding:9px;min-height:44px;width:100%}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bar{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:16px}.bar i{grid-column:1/3;height:9px;background:#60708f;transform-origin:left;transition:transform .5s}.bar.win i{background:var(--sun)}.bar b{font-variant-numeric:tabular-nums}.sl{display:grid;grid-template-columns:1fr auto;font-size:15.5px;align-items:center}.sl input{grid-column:1/3;width:100%;accent-color:var(--sun);min-height:32px;margin:0}
+.tag{background:var(--sand);color:var(--ink);border-radius:4px;padding:5px 10px;font:600 15px/1.25 Body;white-space:nowrap}.tag.low{background:#b3260d;color:#fff}.port{background:none;padding:9px;min-height:0;font:600 14.5px/1 Body;color:#fff;text-shadow:0 0 6px #04060d,0 0 3px #04060d;white-space:nowrap;border-radius:50%}.port::before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #0b1424}.port:hover{background:none}.port:hover::before{background:var(--sun)}.port.on::before{background:var(--sun);width:16px;height:16px}.port span{position:absolute;left:32px;top:50%;transform:translateY(-50%)}.port:not(.on):not(:hover) span{display:none}
+dialog{background:var(--sand);color:var(--ink);border-radius:6px}dialog::backdrop{background:rgba(30,18,26,.7)}dialog h2{font-size:42px;margin-bottom:12px}dialog h3{font-weight:400;font-size:22px}dialog a{color:var(--teal)}dialog button{margin-top:18px}
+@media(max-width:820px){#intro{grid-template-columns:1fr;gap:10px}#intro h1{font-size:15vw}#intro p{font-size:17px}#book,#globe{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:56vh;padding:15px 18px;gap:9px}#book h2,#globe h2{font-size:25px}#book dl{grid-template-columns:auto auto auto auto;column-gap:10px;font-size:14px;align-items:start}#book dt,#book dd{padding:5px 0}#acts{grid-template-columns:repeat(3,1fr);gap:6px}#acts button{padding:9px 10px;font-size:14.5px;text-align:center}#acts.two{grid-template-columns:1fr 1fr}#book p{font-size:15.5px}#globe{font-size:15.5px}}
 </style></head><body>
-<div id="stage"><canvas id="gl" tabindex="0" aria-label="A globe with sea routes from Indian ports to US ports. Drums at the US port show the stock. The same choices are in the panel."></canvas></div>
-<main id="panel">
-<h1>Ship each order from India, or keep drums in America?</h1>
-<p class="soft">A US factory buys a chemical made in India. Turn the globe, pick two ports and find out which plan costs less.</p>
-<div class="two"><label>From<select id="from"></select></label><label>To<select id="to"></select></label></div>
-<h2 id="verdict" aria-live="polite"></h2><p id="why"></p>
-<div class="cmp"><div><span>Ship each order <b id="cd"></b></span><i id="bd"></i></div><div><span>Stock in the US <b id="ch"></b></span><i id="bh"></i></div></div>
-<p class="soft">A year of stock, storage and delivery costs. The customer waits <b id="wd"></b> for a direct order, or <b id="wh"></b> from the warehouse. The sea route is <b id="mi"></b> nautical miles.</p>
-<button id="suez" aria-pressed="false">Close the Suez Canal</button><p class="soft" id="suezNote" style="margin-top:8px"></p>
-<label class="s">Customers <b id="customers_v"></b><input id="customers" type="range" min="1" max="40"></label>
-<label class="s">Each one uses, a month <b id="use_t_v"></b><input id="use_t" type="range" min="0.5" max="10" step="0.5"></label>
-<label class="s">How late or early ships can be <b id="delay_sd_days_v"></b><input id="delay_sd_days" type="range" min="0" max="15"></label>
-<label class="s">Small-lot delivery, a tonne <b id="deliver_v"></b><input id="deliver" type="range" min="20" max="150" step="5"></label>
-<label class="s">Price of the chemical, a tonne <b id="price_v"></b><input id="price" type="range" min="500" max="10000" step="100"></label>
-<details><summary>What is real and what is a guess</summary><p class="soft">Sea distances are measured on an open shipping network. Prices, use, delays, ship speed and port days are my guesses, so move the sliders to your own numbers. Ocean freight, duty and the money tied up at sea are left out because both plans pay them. Dangerous goods rules are not covered. <a href="https://github.com/harshpaswanpro/chemical-sea-lanes">See the method and code</a>.</p><p class="soft">A practice project by Harsh Paswan, not connected to any chemical company.</p></details>
-</main>
-<div id="over"><button class="go" id="go">Run one year</button><button id="view">See the drums</button><button id="whole">See the route</button><div id="live" hidden role="status"><span id="day"></span><span id="stock"></span><span id="sea"></span><div><i id="bar"></i></div><p id="result" style="margin:0"></p></div></div>
-<!--APP--></body></html>
+<canvas id="gl" tabindex="0" aria-label="A quay at sunrise. Blue drums stand on pallets and container ships come in from the horizon. All numbers are in the text."></canvas><img id="flat" alt="A quay at sunrise with blue drums and a container ship." hidden>
+<div id="fade"></div><div id="hots"></div><div id="top"><button id="sound" aria-pressed="false">Sound</button><button id="about">How it works</button></div>
+<section id="intro"><h1>Chemical<br>sea lanes</h1><div><p>Ten factories near Houston need drums every day. The drums are made in India and take about 42 days to come. Keep the factories running, without filling the quay.</p><div class="row"><button class="go" id="start">Run the quay</button><button id="skip">See the globe</button></div></div></section>
+<section id="book" hidden><h2 id="who"></h2><p id="msg" aria-live="polite"></p><dl id="nums"></dl><div id="acts"></div></section>
+<section id="globe" hidden><h2 id="verdict" aria-live="polite"></h2><p id="why"></p><div class="pair"><label>From India<select id="from"></select></label><label>To the USA<select id="to"></select></label></div><div class="bar" id="bh"><span>Stock waits in the USA</span><b id="ch"></b><i></i></div><div class="bar" id="bd"><span>Each order sails from India</span><b id="cd"></b><i></i></div><p id="route"></p><div class="row"><button id="suez" aria-pressed="false">Close the Suez Canal</button><button id="back">Back to the quay</button></div><div id="sliders"></div></section>
+<div id="veil"></div>
+<dialog id="info"><h2>How it works</h2>
+<p>A US factory buys a chemical made in India. Should each order sail from India, or should stock wait in a US warehouse?</p>
+<h3>On the quay</h3><p>Every two weeks you decide how many 20-tonne containers to order. The factories use about 9 tonnes in two weeks. Ships can be days early or late. The luck is fixed before you start, so the model's rule gets the same ships and the same orders.</p>
+<h3>On the globe</h3><p>Sea distances are measured on the open searoute network for 20 pairs of ports. Money tied up, rent and local delivery are added for each plan.</p>
+<h3>What is a guess</h3><p>Price, use, delays, ship speed, port days, rent and delivery cost are my guesses. Freight and duty are left out, because both plans pay them. Rules for dangerous goods are not covered.</p>
+<p><a href="https://github.com/harshpaswanpro/chemical-sea-lanes">Code, tests and results</a>. A practice project by Harsh Paswan. Not connected to any chemical company.</p>
+<button id="shut">Close</button></dialog>
+<!--APP-->
+</body></html>

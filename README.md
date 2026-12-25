@@ -2,11 +2,11 @@
 
 **A US factory buys a chemical made in India. Should each order sail from India, or should stock wait in a US warehouse?**
 
-A 3D globe for that decision, built on measured sea routes for 20 port pairs.
+Run a 3D quay for 32 weeks, then make the decision on a globe with measured sea routes for 20 port pairs.
 
 **[Open the live page](https://harshpaswanpro.github.io/chemical-sea-lanes/)**
 
-![Route from Nhava Sheva to Houston](assets/globe.png)
+![A quay at sunrise with blue drums, and ships coming in](assets/quay.jpg)
 
 ## What it found
 
@@ -26,10 +26,12 @@ I also ran the warehouse one day at a time for 500 simulated years. It met 99.7%
 
 ## What you can do on the page
 
-- Click ports on the globe, or choose them from the lists
-- Close the Suez Canal and watch the ships go around Africa
-- Run one year: ships sail, drums arrive and customers draw them down
+- **Run the quay.** Every two weeks, order nothing, one container or two. Ships come in over the horizon and can be early or late. At the end, compare yourself with the model's ordering rule, which had the same ships and the same orders
+- **Go to the globe.** Click ports, close the Suez Canal and see the route go around Africa
 - Move five sliders to your own numbers
+
+![Two ships at sea and 17 tonnes on the quay](assets/play.jpg)
+![The route around Africa when Suez is closed](assets/globe.jpg)
 
 It works on a phone, by keyboard and with reduced motion.
 
