@@ -59,3 +59,5 @@ pytest               # 8 tests, including that the page and Python give the same
 [`reports/lanes.xlsx`](reports/lanes.xlsx) has all 20 lanes with live formulas: change a yellow cell and every lane updates.
 
 The code is under the MIT License. This is a personal practice project, not connected to any chemical company.
+
+**[See all my projects](https://harshpaswanpro.github.io/)** in one room.
