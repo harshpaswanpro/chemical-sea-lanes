@@ -1,5 +1,7 @@
 # Chemical sea lanes
 
+> **Ship each order from India, or keep stock in the US?** A US warehouse is cheaper until a customer buys about 2.7 tonnes a month.
+
 **A US factory buys a chemical made in India. Should each order sail from India, or should stock wait in a US warehouse?**
 
 Run a 3D quay for 32 weeks, then make the decision on a globe with measured sea routes for 20 port pairs.
